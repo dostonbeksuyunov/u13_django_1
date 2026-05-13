@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+</head>
+<body>
+
+<h1>Courses List</h1>
+
+<a href="{% url 'course_create' %}">+ Add Course</a>
+
+<hr>
+
+<ul>
+    {% for c in courses %}
+        <li>
+            <b>{{ c.title }}</b> - {{ c.price }} so'm
+            <br>
+            {{ c.description }}
+
+            <br><br>
+
+            <a href="{% url 'course_update' c.id %}">Edit</a> |
+            <a href="{% url 'course_delete' c.id %}">Delete</a>
+        </li>
+        <hr>
+    {% empty %}
+        <li>No courses found</li>
+    {% endfor %}
+</ul>
+
+</body>

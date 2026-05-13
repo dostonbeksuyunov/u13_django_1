@@ -1,0 +1,13 @@
+<h2>Delete Book</h2>
+
+<p>
+    Are you sure you want to delete:
+    <b>{{ book.title }}</b> ?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="{% url 'book_list' %}">Cancel</a>
